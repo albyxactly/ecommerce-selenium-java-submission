@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Assessment II — Download Submission Assets</title>
+  <style>
+    :root { color-scheme: light; }
+    body { font-family: Georgia, "Times New Roman", serif; max-width: 42rem; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.5; color: #1a1a1a; background: #f7f3ea; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    .sub { color: #555; margin-bottom: 2rem; }
+    button { font: inherit; padding: 0.7rem 1.1rem; margin: 0.35rem 0.5rem 0.35rem 0; cursor: pointer; background: #1f4b3a; color: #fff; border: 0; }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    #log { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 0.85rem; background: #fff; border: 1px solid #ddd; padding: 0.75rem; min-height: 4rem; }
+  </style>
+</head>
+<body>
+  <h1>Ecommerce Selenium Java — Submission Assets</h1>
+  <p class="sub">Chrome UI test recording + project ZIP. Click a button to assemble and download in the browser.</p>
+  <p>
+    <button id="btnMp4" type="button">Download MP4 (Chrome UI recording)</button>
+    <button id="btnZip" type="button">Download ZIP (TestNG project)</button>
+  </p>
+  <div id="log">Ready.</div>
+  <script>
+    const OWNER = "albyxactly";
+    const REPO = "ecommerce-selenium-java-submission";
+    const BRANCH = "main";
+    const MP4_PARTS = 17;
+    const ZIP_PARTS = 17;
+
+    function log(msg) {
+      const el = document.getElementById("log");
+      el.textContent += "\n" + msg;
+    }
+
+    function partUrl(kind, index) {
+      const name = "part_" + String(index).padStart(3, "0");
+      return `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/artifacts/${kind}-b64/${name}`;
+    }
+
+    async function fetchParts(kind, count) {
+      const chunks = [];
+      for (let i = 0; i < count; i++) {
+        const url = partUrl(kind, i);
+        log(`Fetching ${kind} part ${i + 1}/${count}…`);
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`Failed ${url}: HTTP ${res.status}`);
+        chunks.push(await res.text());
+      }
+      return chunks.join("");
+    }
+
+    function b64ToBlob(b64, mime) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mime });
+    }
+
+    function triggerDownload(blob, filename) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+
+    async function download(kind, count, filename, mime, btn) {
+      btn.disabled = true;
+      try {
+        document.getElementById("log").textContent = `Starting ${filename}…`;
+        const b64 = await fetchParts(kind, count);
+        log("Decoding…");
+        const blob = b64ToBlob(b64, mime);
+        log(`Decoded ${(blob.size / (1024 * 1024)).toFixed(2)} MiB — downloading.`);
+        triggerDownload(blob, filename);
+        log("Done.");
+      } catch (err) {
+        log("ERROR: " + err.message);
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById("btnMp4").onclick = (e) =>
+      download("mp4", MP4_PARTS, "Ecommerce_Automation_Chrome_Test_Execution.mp4", "video/mp4", e.target);
+    document.getElementById("btnZip").onclick = (e) =>
+      download("zip", ZIP_PARTS, "Ecommerce_Automation_Selenium_Java_TestNG.zip", "application/zip", e.target);
+  </script>
+</body>
+</html>
