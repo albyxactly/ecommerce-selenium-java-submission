@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Download Selenium Java TestNG ZIP</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 36rem; margin: 3rem auto; padding: 0 1rem; background: #f7f3ea; color: #1a1a1a; }
+    #log { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 0.85rem; background: #fff; border: 1px solid #ddd; padding: 0.75rem; }
+  </style>
+</head>
+<body>
+  <h1>Download Selenium Java TestNG ZIP</h1>
+  <p>Assembling and downloading <strong>Ecommerce_Automation_Selenium_Java_TestNG.zip</strong>…</p>
+  <div id="log">Starting…</div>
+  <script>
+    const PARTS = 17;
+    const KIND = "zip";
+    const FILENAME = "Ecommerce_Automation_Selenium_Java_TestNG.zip";
+    const MIME = "application/zip";
+    const BASE = "https://cdn.jsdelivr.net/gh/albyxactly/ecommerce-selenium-java-submission@main/artifacts/" + KIND + "-b64/";
+    const log = (m) => { document.getElementById("log").textContent += "\n" + m; };
+    (async () => {
+      try {
+        const chunks = [];
+        for (let i = 0; i < PARTS; i++) {
+          const name = "part_" + String(i).padStart(3, "0");
+          log("Fetching " + name + "…");
+          const res = await fetch(BASE + name);
+          if (!res.ok) throw new Error(name + " HTTP " + res.status);
+          chunks.push(await res.text());
+        }
+        log("Decoding…");
+        const b64 = chunks.join("");
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const blob = new Blob([bytes], { type: MIME });
+        log("Size: " + (blob.size / (1024 * 1024)).toFixed(2) + " MiB");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = FILENAME;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        log("Download started. If it did not, click: ");
+        const again = document.createElement("button");
+        again.textContent = "Download again";
+        again.onclick = () => a.click();
+        document.body.appendChild(again);
+      } catch (e) {
+        log("ERROR: " + e.message);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -35,7 +35,7 @@
 
     function partUrl(kind, index) {
       const name = "part_" + String(index).padStart(3, "0");
-      return `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/artifacts/${kind}-b64/${name}`;
+      return `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/artifacts/${kind}-b64/${name}`;
     }
 
     async function fetchParts(kind, count) {
