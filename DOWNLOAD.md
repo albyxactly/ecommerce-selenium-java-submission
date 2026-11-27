@@ -6,17 +6,20 @@
 
 This MP4 **supersedes** any earlier Maven-terminal / Extent-report-only recording.
 
-## Direct browser download URLs (one-click)
+## Direct browser downloads
 
+### GoFile folder (both files)
+**https://gofile.io/d/j8mvVf23**
+
+Click each file’s download button in that folder.
+
+### One-click pages (GitHub / jsDelivr)
 | File | URL |
 |------|-----|
 | **MP4** | https://cdn.jsdelivr.net/gh/albyxactly/ecommerce-selenium-java-submission@main/download-mp4.html |
 | **ZIP** | https://cdn.jsdelivr.net/gh/albyxactly/ecommerce-selenium-java-submission@main/download-zip.html |
-| Chooser | https://cdn.jsdelivr.net/gh/albyxactly/ecommerce-selenium-java-submission@main/download.html |
 
-Open a link → the browser assembles and downloads the binary automatically.
-
-Public assets repo: https://github.com/albyxactly/ecommerce-selenium-java-submission
+Assets repo: https://github.com/albyxactly/ecommerce-selenium-java-submission
 
 ## Recorded run
 - `mvn clean test -Denv=qa -Dbrowser=chrome -Dheadless=false -Ddemo.delay.ms=350`
@@ -28,4 +31,4 @@ Public assets repo: https://github.com/albyxactly/ecommerce-selenium-java-submis
 `completeEcommerceHappyFlow`, `loginWithInvalidCredentials` (×2), `signupWithDuplicateEmail`, `addModifyAndValidateCartQuantity`, `cartPersistenceAcrossNavigation`, `searchForExistingProduct` (×2), `searchWithNonExistingProduct`, `backNavigationDuringCheckout`, `checkoutWithoutRequiredPaymentInformation`
 
 ## Note on GitHub Release
-A native `releases/download/...` Release could not be created: the GitHub MCP token cannot create releases, upload binary release assets, or write Actions workflows (missing `workflow` scope). The jsDelivr one-click pages above are the published direct browser downloads.
+A native `github.com/.../releases/download/v1.0.0-submission/...` Release could not be auto-created: the GitHub MCP token cannot create releases, upload binary release assets, or write Actions workflows (missing `workflow` scope). Published alternatives above provide direct browser downloads of the same binaries.
